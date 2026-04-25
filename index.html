@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gas Monitoring</title>
+</head>
+<body>
+  <h1>Monitoring Gas</h1>
+  <h2 id="value">Loading...</h2>
+
+  <script>
+    async function loadData() {
+      const res = await fetch("/api/data");
+      const data = await res.json();
+
+      document.getElementById("value").innerText =
+        "Gas: " + data.gas;
+    }
+
+    setInterval(loadData, 2000);
+    loadData();
+  </script>
+</body>
+</html>
